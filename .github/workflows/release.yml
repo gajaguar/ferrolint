@@ -22,7 +22,7 @@ jobs:
     runs-on: ${{ matrix.runner }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-      - uses: jdx/mise-action@90f833d396d0cc3674b631d2d225e306476c303a # v5
+      - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78 # v5
       - if: runner.os == 'Linux'
         run: sudo apt-get update && sudo apt-get install -y musl-tools
       - run: make release-build TARGET=${{ matrix.target }}
@@ -51,7 +51,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-      - uses: jdx/mise-action@90f833d396d0cc3674b631d2d225e306476c303a # v5
+      - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78 # v5
       - run: make sdist
       - name: Install the sdist and smoke-test it
         run: |
@@ -86,7 +86,7 @@ jobs:
       id-token: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-      - uses: jdx/mise-action@90f833d396d0cc3674b631d2d225e306476c303a # v5
+      - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78 # v5
       - id: version
         run: echo "v=$(cargo metadata --no-deps --format-version 1 | jq -r '.packages[] | select(.name=="ferrolint-plugin-sdk") | .version')" >> "$GITHUB_OUTPUT"
       - id: exists
