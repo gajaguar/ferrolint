@@ -314,7 +314,7 @@ fn pattern(node: AnyNodeRef<'_>) -> Option<Description> {
         AnyNodeRef::PatternMatchSequence(_) => Some(detailed(K::Pattern, "sequence".into())),
         AnyNodeRef::PatternMatchMapping(pattern) => Some((
             K::Pattern,
-            pattern.rest.as_ref().map(ToString::to_string),
+            pattern.find_rest().map(ToString::to_string),
             Some("mapping".into()),
             ExprContext::None,
         )),

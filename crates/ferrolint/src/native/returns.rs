@@ -211,7 +211,7 @@ impl<'a> Visitor<'a> for Locals<'a> {
                 }
             }
             Pattern::MatchMapping(p) => {
-                if let Some(name) = &p.rest {
+                if let Some(name) = p.find_rest() {
                     self.add(name.as_str(), Binding::Other);
                 }
             }
