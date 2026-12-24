@@ -25,6 +25,10 @@ Two layers enforce both, via
   `$(BASE)..HEAD` and the branch name, since a local hook can be bypassed with
   `--no-verify`. It runs as part of `make check`.
 
+Commits signed off by `dependabot[bot]` are skipped too: a grouped update
+writes body lines over the length limit, which Dependabot cannot be told to
+wrap.
+
 Merge commits are skipped: their headers are generated (`Merge pull
 request #N from ...`, `Merge branch 'main' into ...`) and are not Conventional
 Commits, while the commits they bring in are still validated.
@@ -33,5 +37,5 @@ Dependabot always names its branches `dependabot/<ecosystem>/<dependency>`,
 which is not a Conventional Branch type, and its prefix can't be changed.
 `conventional-git` therefore accepts names that start with `dependabot/` or
 `renovate/` (1.1.0 and later), in the hook and in `make commits-check`
-alike; the commit messages are still validated, and
-`.github/dependabot.yml` sets their `ci`/`chore` prefixes.
+alike. `.github/dependabot.yml`
+sets the `ci`/`chore` prefixes of its commits.
