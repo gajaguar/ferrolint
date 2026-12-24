@@ -72,7 +72,7 @@ spell: ## Spell-check files with cspell — accepts FILES="..."
 	fi
 
 commits-check: ## Validate the commit range and branch name against Conventional Commits/Branch — see docs/conventions/commits-check.md
-	@git log --no-merges --format='%B%x00' $(BASE)..HEAD | while IFS= read -r -d '' message; do \
+	@git log --no-merges --invert-grep --grep='^Signed-off-by: dependabot\[bot\]' --format='%B%x00' $(BASE)..HEAD | while IFS= read -r -d '' message; do \
 		message="$${message#$$'\n'}"; \
 		echo "$$message" | $(CONVENTIONAL_GIT) check commit || exit 1; \
 	done

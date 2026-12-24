@@ -1,5 +1,10 @@
 # Directory Update Log
 
+## 2026-12-24
+
+* **Enforcing commits and branches, commits-check.md**: `make commits-check`
+  skips commits signed off by Dependabot.
+
 ## 2026-11-20
 
 * **Configuration file, configuration-file.md**: the `per-file-good-names`
