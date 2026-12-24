@@ -62,7 +62,9 @@ fn findings(project: &Project, args: &[&str]) -> Vec<String> {
             .is_some_and(|code| matches!(code, "R0401" | "R0801"))
         {
             assert!(
-                Path::new(path).extension().is_some_and(|ext| ext == "py"),
+                Path::new(path)
+                    .extension()
+                    .is_some_and(|ext| ext == "py" || ext == "pyi"),
                 "{line}"
             );
             *line = format!("<anchor>:{rest}");
