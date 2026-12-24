@@ -82,6 +82,7 @@ done
 # Both linters run with CODE as the working directory, so their paths are
 # relative to it and Pylint picks up its own .pylintrc.
 if [ -n "${STRIP:-}" ]; then
+	command -v cpio >/dev/null || fail "cpio is required"
 	copy="$work/code"
 	mkdir "$copy"
 	# Tracked files only, all of them: code may read data files at import time.
