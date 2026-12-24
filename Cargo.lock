@@ -959,7 +959,7 @@ dependencies = [
  "ruff_python_ast",
  "ruff_python_parser",
  "ruff_python_semantic",
- "ruff_python_stdlib",
+ "ruff_python_stdlib 0.0.25",
  "ruff_text_size",
  "serde",
  "serde_json",
@@ -2670,7 +2670,7 @@ dependencies = [
  "ruff_macros",
  "ruff_python_ast",
  "ruff_python_parser",
- "ruff_python_stdlib",
+ "ruff_python_stdlib 0.0.23",
  "ruff_text_size",
  "rustc-hash",
  "smallvec",
@@ -2680,6 +2680,15 @@ dependencies = [
 name = "ruff_python_stdlib"
 version = "0.0.23"
 source = "git+https://github.com/astral-sh/ruff.git?tag=0.17.6#a7ba68b4919e56b6af949a42b2da38fe4eec67a9"
+dependencies = [
+ "bitflags",
+ "unicode-ident",
+]
+
+[[package]]
+name = "ruff_python_stdlib"
+version = "0.0.25"
+source = "git+https://github.com/astral-sh/ruff.git?tag=0.17.8#9c57bfb5156c57d704518ceee4fbbc39545a5ace"
 dependencies = [
  "bitflags",
  "unicode-ident",
@@ -3105,7 +3114,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "32497e9a4c7b38532efcdebeef879707aa9f794296a4f0244f6f69e9bc8574bd"
 dependencies = [
  "fastrand",
- "getrandom 0.4.3",
+ "getrandom 0.3.4",
  "once_cell",
  "rustix",
  "windows-sys",
@@ -3307,7 +3316,7 @@ dependencies = [
  "ruff_db",
  "ruff_memory_usage",
  "ruff_python_ast",
- "ruff_python_stdlib",
+ "ruff_python_stdlib 0.0.23",
  "rustc-hash",
  "salsa",
  "strum",
@@ -3422,7 +3431,7 @@ dependencies = [
  "ruff_python_importer",
  "ruff_python_literal",
  "ruff_python_parser",
- "ruff_python_stdlib",
+ "ruff_python_stdlib 0.0.23",
  "ruff_python_trivia",
  "ruff_source_file",
  "ruff_text_size",
