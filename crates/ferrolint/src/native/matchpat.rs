@@ -13,7 +13,9 @@ use std::collections::{BTreeSet, HashSet};
 
 use ferrolint_core::{Diagnostic, RuleInfo};
 use ruff_python_ast::visitor::{self, Visitor};
-use ruff_python_ast::{Expr, Pattern, PatternMatchClass, Stmt, StmtClassDef, StmtMatch};
+use ruff_python_ast::{
+    Expr, Pattern, PatternMatchClass, PatternOrKeyword, Stmt, StmtClassDef, StmtMatch,
+};
 use ruff_text_size::Ranged;
 
 use super::classes::{Env, bases};
@@ -143,7 +145,7 @@ impl<'a> Walk<'a, '_> {
 
     fn class_pattern(&mut self, node: &'a PatternMatchClass) {
         let ctx = self.env.ctx;
-        let patterns = &node.arguments.patterns;
+        let patterns: Vec<&Pattern> = node.arguments.iter_positionals().collect();
         let given = patterns.len();
         let mut seen: HashSet<String> = HashSet::new();
         let mut dups: HashSet<String> = HashSet::new();
@@ -213,7 +215,11 @@ impl<'a> Walk<'a, '_> {
                 self.duplicate(name, node, &mut seen, &mut dups);
             }
         }
-        for keyword in &node.arguments.keywords {
+        let keywords = node.arguments.items.iter().filter_map(|item| match item {
+            PatternOrKeyword::Keyword(keyword) => Some(keyword),
+            PatternOrKeyword::Pattern(_) => None,
+        });
+        for keyword in keywords {
             self.duplicate(keyword.attr.as_str(), node, &mut seen, &mut dups);
         }
     }

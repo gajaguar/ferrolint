@@ -256,7 +256,7 @@ impl<'a> Visitor<'a> for Collect<'a> {
         let name = match pattern {
             Pattern::MatchAs(p) => p.name.as_ref(),
             Pattern::MatchStar(p) => p.name.as_ref(),
-            Pattern::MatchMapping(p) => p.rest.as_ref(),
+            Pattern::MatchMapping(p) => p.find_rest(),
             _ => None,
         };
         if let Some(name) = name {

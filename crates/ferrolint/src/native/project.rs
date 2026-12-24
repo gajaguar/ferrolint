@@ -1295,9 +1295,9 @@ impl<'a> Visitor<'a> for Binder<'_> {
     fn visit_pattern(&mut self, pattern: &'a Pattern) {
         visitor::walk_pattern(self, pattern);
         let name = match pattern {
-            Pattern::MatchAs(p) => &p.name,
-            Pattern::MatchStar(p) => &p.name,
-            Pattern::MatchMapping(p) => &p.rest,
+            Pattern::MatchAs(p) => p.name.as_ref(),
+            Pattern::MatchStar(p) => p.name.as_ref(),
+            Pattern::MatchMapping(p) => p.find_rest(),
             _ => return,
         };
         if let Some(name) = name {

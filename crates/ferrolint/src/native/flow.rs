@@ -1231,17 +1231,16 @@ impl Locals {
                 self.0.extend(p.name.iter().map(ToString::to_string));
             }
             Pattern::MatchMapping(p) => {
-                self.0.extend(p.rest.iter().map(ToString::to_string));
-                p.patterns.iter().for_each(|q| self.pattern(q));
+                self.0.extend(p.find_rest().map(ToString::to_string));
+                p.key_pattern_pairs().for_each(|(_, q)| self.pattern(q));
             }
             Pattern::MatchSequence(p) => p.patterns.iter().for_each(|q| self.pattern(q)),
             Pattern::MatchOr(p) => p.patterns.iter().for_each(|q| self.pattern(q)),
             Pattern::MatchClass(p) => {
-                p.arguments.patterns.iter().for_each(|q| self.pattern(q));
                 p.arguments
-                    .keywords
+                    .items
                     .iter()
-                    .for_each(|k| self.pattern(&k.pattern));
+                    .for_each(|item| self.pattern(item.pattern()));
             }
             Pattern::MatchValue(_) | Pattern::MatchSingleton(_) => {}
         }
