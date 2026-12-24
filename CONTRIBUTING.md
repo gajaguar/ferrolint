@@ -24,7 +24,8 @@ decisions under [`docs/decisions/`](docs/decisions/).
 ## Set up
 
 Install the toolchain and dependencies as described in the
-[README](README.md#requirements), then:
+[README](README.md#requirements). `make test` also needs `cpio` from your
+system's package manager. Then run:
 
 ```bash
 make install
@@ -36,6 +37,12 @@ compile targets; never add a `rust-toolchain.toml`, see
 fetches the crate's dependencies and installs `cargo-deny`.
 
 Run `make help` for the full list of targets.
+
+### Troubleshooting
+
+- `make test` stops with `pylint-compare: cpio is required`: install `cpio`,
+  which some minimal Linux setups such as WSL lack. On Ubuntu, run
+  `sudo apt install cpio`.
 
 ## Rust workflow
 
